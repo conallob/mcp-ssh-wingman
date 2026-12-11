@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"os"
 
@@ -14,31 +15,42 @@ var (
 	version = "dev"
 	commit  = "none"
 	date    = "unknown"
-
-	sessionName  = flag.String("session", "mcp-wingman", "tmux session name to attach to")
-	versionFlag  = flag.Bool("version", false, "print version and exit")
 )
 
 func main() {
-	flag.Parse()
+	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
+}
+
+// run parses args and runs the server, returning the process exit code.
+// It is separate from main so it can be exercised in tests.
+func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("mcp-ssh-wingman", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	sessionName := fs.String("session", "mcp-wingman", "tmux session name to attach to")
+	versionFlag := fs.Bool("version", false, "print version and exit")
+
+	if err := fs.Parse(args); err != nil {
+		if err == flag.ErrHelp {
+			return 0
+		}
+		return 2
+	}
 
 	if *versionFlag {
-		fmt.Printf("mcp-ssh-wingman %s\n", version)
-		fmt.Printf("  commit: %s\n", commit)
-		fmt.Printf("  built:  %s\n", date)
-		os.Exit(0)
+		fmt.Fprintf(stdout, "mcp-ssh-wingman %s\n", version)
+		fmt.Fprintf(stdout, "  commit: %s\n", commit)
+		fmt.Fprintf(stdout, "  built:  %s\n", date)
+		return 0
 	}
-
-	log.SetPrefix("[mcp-ssh-wingman] ")
-	log.SetFlags(log.Ldate | log.Ltime)
 
 	// Log to stderr so it doesn't interfere with JSON-RPC on stdout
-	log.SetOutput(os.Stderr)
+	logger := log.New(stderr, "[mcp-ssh-wingman] ", log.Ldate|log.Ltime)
+	logger.Printf("Starting MCP server for tmux session: %s", *sessionName)
 
-	log.Printf("Starting MCP server for tmux session: %s", *sessionName)
-
-	srv := server.NewServer(*sessionName, os.Stdin, os.Stdout)
+	srv := server.NewServer(*sessionName, stdin, stdout)
 	if err := srv.Start(); err != nil {
-		log.Fatalf("Server error: %v", err)
+		logger.Printf("Server error: %v", err)
+		return 1
 	}
+	return 0
 }

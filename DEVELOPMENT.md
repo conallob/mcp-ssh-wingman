@@ -4,7 +4,7 @@ This document provides guidance for developers working on MCP SSH Wingman.
 
 ## Prerequisites
 
-- Go 1.21 or later
+- Go 1.27 or later
 - tmux
 - make (optional, but recommended)
 

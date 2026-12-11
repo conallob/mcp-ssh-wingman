@@ -3,6 +3,7 @@ package tmux
 import (
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -235,7 +236,7 @@ func TestManager_GetScrollbackHistory(t *testing.T) {
 	}()
 
 	// Send some lines of text
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		cmd := exec.Command("tmux", "send-keys", "-t", testSessionName, "Line "+string(rune('A'+i)), "Enter")
 		if err := cmd.Run(); err != nil {
 			t.Fatalf("Failed to send keys to session: %v", err)
@@ -338,13 +339,7 @@ func TestListSessions(t *testing.T) {
 	}
 
 	// Should contain our test session
-	found := false
-	for _, session := range sessions {
-		if session == testSessionName {
-			found = true
-			break
-		}
-	}
+	found := slices.Contains(sessions, testSessionName)
 	if !found {
 		t.Errorf("ListSessions() did not contain test session %q, got: %v", testSessionName, sessions)
 	}
