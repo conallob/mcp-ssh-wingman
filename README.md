@@ -2,7 +2,7 @@
 
 [![Test](https://github.com/conallob/mcp-ssh-wingman/workflows/Test/badge.svg)](https://github.com/conallob/mcp-ssh-wingman/actions)
 [![codecov](https://codecov.io/gh/conallob/mcp-ssh-wingman/branch/main/graph/badge.svg)](https://codecov.io/gh/conallob/mcp-ssh-wingman)
-[![Go Version](https://img.shields.io/badge/Go-1.25%2B-blue)](https://go.dev/)
+[![Go Version](https://img.shields.io/badge/Go-1.27%2B-blue)](https://go.dev/)
 [![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](LICENSE)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-yellow.svg?style=flat&logo=buy-me-a-coffee)](https://www.buymeacoffee.com/conallob)
 
@@ -31,7 +31,7 @@ In the future, possibly. https://github.com/zellij-org/zellij/issues/4348 needs 
 ## Prerequisites
 
 - tmux (for terminal session management)
-- (Optional) Go 1.21 or later (only needed for building from source)
+- (Optional) Go 1.27 or later (only needed for building from source)
 
 ## Installation
 

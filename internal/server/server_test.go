@@ -54,10 +54,10 @@ func TestServer_handleRequest_Initialize(t *testing.T) {
 		JSONRPC: "2.0",
 		ID:      1,
 		Method:  "initialize",
-		Params: map[string]interface{}{
+		Params: map[string]any{
 			"protocolVersion": "2024-11-05",
-			"capabilities":    map[string]interface{}{},
-			"clientInfo": map[string]interface{}{
+			"capabilities":    map[string]any{},
+			"clientInfo": map[string]any{
 				"name":    "test-client",
 				"version": "1.0.0",
 			},
@@ -247,9 +247,9 @@ func TestServer_callTool_ReadTerminal(t *testing.T) {
 		JSONRPC: "2.0",
 		ID:      5,
 		Method:  "tools/call",
-		Params: map[string]interface{}{
+		Params: map[string]any{
 			"name":      "read_terminal",
-			"arguments": map[string]interface{}{},
+			"arguments": map[string]any{},
 		},
 	}
 
@@ -288,21 +288,21 @@ func TestServer_callTool_ReadScrollback(t *testing.T) {
 
 	tests := []struct {
 		name      string
-		arguments map[string]interface{}
+		arguments map[string]any
 	}{
 		{
 			name:      "with default lines",
-			arguments: map[string]interface{}{},
+			arguments: map[string]any{},
 		},
 		{
 			name: "with specific lines (float64)",
-			arguments: map[string]interface{}{
+			arguments: map[string]any{
 				"lines": float64(50),
 			},
 		},
 		{
 			name: "with specific lines (int)",
-			arguments: map[string]interface{}{
+			arguments: map[string]any{
 				"lines": 75,
 			},
 		},
@@ -314,7 +314,7 @@ func TestServer_callTool_ReadScrollback(t *testing.T) {
 				JSONRPC: "2.0",
 				ID:      6,
 				Method:  "tools/call",
-				Params: map[string]interface{}{
+				Params: map[string]any{
 					"name":      "read_scrollback",
 					"arguments": tt.arguments,
 				},
@@ -341,9 +341,9 @@ func TestServer_callTool_GetTerminalInfo(t *testing.T) {
 		JSONRPC: "2.0",
 		ID:      7,
 		Method:  "tools/call",
-		Params: map[string]interface{}{
+		Params: map[string]any{
 			"name":      "get_terminal_info",
-			"arguments": map[string]interface{}{},
+			"arguments": map[string]any{},
 		},
 	}
 
@@ -366,9 +366,9 @@ func TestServer_callTool_UnknownTool(t *testing.T) {
 		JSONRPC: "2.0",
 		ID:      8,
 		Method:  "tools/call",
-		Params: map[string]interface{}{
+		Params: map[string]any{
 			"name":      "unknown_tool",
-			"arguments": map[string]interface{}{},
+			"arguments": map[string]any{},
 		},
 	}
 
@@ -441,7 +441,7 @@ func TestServer_readResource_Current(t *testing.T) {
 		JSONRPC: "2.0",
 		ID:      9,
 		Method:  "resources/read",
-		Params: map[string]interface{}{
+		Params: map[string]any{
 			"uri": "terminal://current",
 		},
 	}
@@ -465,7 +465,7 @@ func TestServer_readResource_Info(t *testing.T) {
 		JSONRPC: "2.0",
 		ID:      10,
 		Method:  "resources/read",
-		Params: map[string]interface{}{
+		Params: map[string]any{
 			"uri": "terminal://info",
 		},
 	}
@@ -489,7 +489,7 @@ func TestServer_readResource_UnknownURI(t *testing.T) {
 		JSONRPC: "2.0",
 		ID:      11,
 		Method:  "resources/read",
-		Params: map[string]interface{}{
+		Params: map[string]any{
 			"uri": "terminal://unknown",
 		},
 	}
@@ -550,10 +550,10 @@ func TestServer_Start_ValidRequest(t *testing.T) {
 		JSONRPC: "2.0",
 		ID:      1,
 		Method:  "initialize",
-		Params: map[string]interface{}{
+		Params: map[string]any{
 			"protocolVersion": "2024-11-05",
-			"capabilities":    map[string]interface{}{},
-			"clientInfo": map[string]interface{}{
+			"capabilities":    map[string]any{},
+			"clientInfo": map[string]any{
 				"name":    "test-client",
 				"version": "1.0.0",
 			},

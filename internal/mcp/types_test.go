@@ -26,7 +26,7 @@ func TestJSONRPCRequest_Marshal(t *testing.T) {
 				JSONRPC: "2.0",
 				ID:      "abc123",
 				Method:  "tools/call",
-				Params: map[string]interface{}{
+				Params: map[string]any{
 					"name": "read_terminal",
 				},
 			},
@@ -183,8 +183,8 @@ func TestJSONRPCError_Marshal(t *testing.T) {
 func TestInitializeRequest_Marshal(t *testing.T) {
 	req := InitializeRequest{
 		ProtocolVersion: "2024-11-05",
-		Capabilities: map[string]interface{}{
-			"experimental": map[string]interface{}{},
+		Capabilities: map[string]any{
+			"experimental": map[string]any{},
 		},
 		ClientInfo: ClientInfo{
 			Name:    "test-client",
@@ -296,7 +296,7 @@ func TestListToolsResult_Marshal(t *testing.T) {
 func TestCallToolRequest_Marshal(t *testing.T) {
 	req := CallToolRequest{
 		Name: "read_terminal",
-		Arguments: map[string]interface{}{
+		Arguments: map[string]any{
 			"lines": 100,
 		},
 	}

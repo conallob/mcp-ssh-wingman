@@ -14,7 +14,7 @@ MCP SSH Wingman is an MCP (Model Context Protocol) Server written in Go that pro
 ## Quick Reference
 
 ### Prerequisites
-- Go 1.21 or later
+- Go 1.27 or later
 - tmux (for terminal session management)
 
 ### Common Commands
